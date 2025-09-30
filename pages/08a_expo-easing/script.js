@@ -1,8 +1,10 @@
+import gsap from 'gsap';
+
 // Select the main floating action button (FAB)
-const fab = document.querySelector(".fab");
+const fab = document.querySelector('.fab');
 
 // Select all child action buttons
-const children = document.querySelectorAll(".fab-child");
+const children = document.querySelectorAll('.fab-child');
 
 // Set how far the children spread out from the center
 const radius = 100;
@@ -10,11 +12,11 @@ const radius = 100;
 // Track whether menu is expanded or collapsed
 let expanded = false;
 
-fab.addEventListener("click", () => {
+fab.addEventListener('click', () => {
   expanded = !expanded;
 
   // Toggle button symbol (＋ / ×)
-  fab.textContent = expanded ? "×" : "＋";
+  fab.textContent = expanded ? '×' : '＋';
 
   if (expanded) {
     // Define arc of expansion: spread over 90 degrees
@@ -30,10 +32,26 @@ fab.addEventListener("click", () => {
       const y = -Math.sin(angle) * radius;
 
       // 🔜 Animation will go here
+      gsap.to(child, {
+        duration: 0.5,
+        ease: 'expo.out', // Using Expo easing function
+        x: x,
+        y: y,
+        opacity: 1,
+        scale: 1,
+      });
     });
   } else {
     children.forEach((child) => {
       // 🔜 Collapse animation will go here
+      gsap.to(child, {
+        duration: 0.5,
+        ease: 'expo.in', // Using Expo easing function
+        x: 0,
+        y: 0,
+        opacity: 0,
+        scale: 0,
+      });
     });
   }
 });

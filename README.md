@@ -1,1 +1,3 @@
-# Ultimate GSAP Workshop Starter
+# GSAP Workshop: https://gsap.com
+
+
